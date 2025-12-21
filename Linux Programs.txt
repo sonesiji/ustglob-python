@@ -1,0 +1,130 @@
+1️⃣ Number Classification (if + function)
+
+
+check_number() {
+    if [ $1 -gt 0 ]; then
+        echo "Positive number"
+    elif [ $1 -lt 0 ]; then
+        echo "Negative number"
+    else
+        echo "Zero"
+    fi
+}
+
+read -p "Enter a number: " num
+check_number $num
+
+2️⃣ Factorial of a Number (while + function)
+
+
+factorial() {
+    n=$1
+    fact=1
+    while [ $n -gt 0 ]
+    do
+        fact=$((fact * n))
+        n=$((n - 1))
+    done
+    echo "Factorial is $fact"
+}
+
+read -p "Enter a number: " num
+factorial $num
+
+3️⃣ Sum of N Numbers (for + function)
+
+sum_n() {
+    sum=0
+    for i in $(seq 1 $1)
+    do
+        sum=$((sum + i))
+    done
+    echo "Sum is $sum"
+}
+
+read -p "Enter N: " n
+sum_n $n
+
+4️⃣ Prime Number Check (if + for + function)
+
+
+is_prime() {
+    n=$1
+    if [ $n -le 1 ]; then
+        echo "Not Prime"
+        return
+    fi
+
+    for i in $(seq 2 $((n / 2)))
+    do
+        if [ $((n % i)) -eq 0 ]; then
+            echo "Not Prime"
+            return
+        fi
+    done
+    echo "Prime"
+}
+
+read -p "Enter a number: " num
+is_prime $num
+
+5️⃣ Reverse a Number (while + if)
+
+read -p "Enter a number: " num
+rev=0
+
+while [ $num -gt 0 ]
+do
+    rem=$((num % 10))
+    rev=$((rev * 10 + rem))
+    num=$((num / 10))
+done
+
+echo "Reversed number is $rev"
+
+6️⃣ File Existence & Permission Check (if + function)
+
+
+check_file() {
+    if [ -e $1 ]; then
+        echo "File exists"
+
+        [ -r $1 ] && echo "Read permission: Yes" || echo "Read permission: No"
+        [ -w $1 ] && echo "Write permission: Yes" || echo "Write permission: No"
+        [ -x $1 ] && echo "Execute permission: Yes" || echo "Execute permission: No"
+    else
+        echo "File does not exist"
+    fi
+}
+
+read -p "Enter file name: " file
+check_file $file
+
+7️⃣ Menu-Driven Calculator (while + case + function)
+
+
+add() { echo "Result = $((a + b))"; }
+sub() { echo "Result = $((a - b))"; }
+mul() { echo "Result = $((a * b))"; }
+div() { echo "Result = $((a / b))"; }
+
+while true
+do
+    echo "1.Add  2.Subtract  3.Multiply  4.Divide  5.Exit"
+    read -p "Enter choice: " ch
+
+    if [ $ch -eq 5 ]; then
+        break
+    fi
+
+    read -p "Enter first number: " a
+    read -p "Enter second number: " b
+
+    case $ch in
+        1) add ;;
+        2) sub ;;
+        3) mul ;;
+        4) div ;;
+        *) echo "Invalid choice" ;;
+    esac
+done
